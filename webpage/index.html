@@ -3,11 +3,225 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>การบ้านของฉัน</title>
+  <title>Learning Adventure</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>การบ้านของฉัน</h1>
+  <div class="bg-stars" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="shooting-star" aria-hidden="true"></div>
+  <div class="shooting-star s2" aria-hidden="true"></div>
+  <div class="firefly f1" aria-hidden="true"></div>
+  <div class="firefly f2" aria-hidden="true"></div>
+  <div class="firefly f3" aria-hidden="true"></div>
+  <div class="firefly f4" aria-hidden="true"></div>
+  <span class="math-symbol m1" aria-hidden="true">+</span>
+  <span class="math-symbol m2" aria-hidden="true">−</span>
+  <span class="math-symbol m3" aria-hidden="true">×</span>
+  <span class="math-symbol m4" aria-hidden="true">÷</span>
+  <span class="math-symbol m5" aria-hidden="true">7</span>
+  <span class="math-symbol m6" aria-hidden="true">42</span>
+  <span class="math-symbol m7" aria-hidden="true">3.14</span>
+  <span class="math-symbol m8" aria-hidden="true">=</span>
+  <header class="hero">
+    <svg class="hero-crown" viewBox="0 0 24 24" width="34" height="34" fill="#ffd166" aria-hidden="true"><path d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-1.5 10h-15z"/></svg>
+    <h1>Learning Adventure</h1>
+    <p>เล่นเกม เก็บ XP และเลื่อนเลเวลนักผจญภัยไปด้วยกัน</p>
+    <div class="ridge"></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>สถานะนักผจญภัย</h2>
+      <div class="status-top">
+        <span id="level-text">นักผจญภัย เลเวล 1</span>
+        <span id="xp-text">XP 0 / 50</span>
+      </div>
+      <div class="xp-bar"><div id="xp-fill"></div></div>
+      <p class="score-line">คะแนนรวม <b id="score-text">0</b></p>
+      <div class="medal-row">
+        <div id="medal-icon" class="medal locked">10</div>
+        <div>
+          <p class="medal-title">เหรียญรางวัลภารกิจ</p>
+          <p id="medal-status" class="medal-status">ทำภารกิจสำเร็จ 0 / 10 ครั้ง</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-screen="quests"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3m4 0h9M4 12h3m4 0h9M4 18h3m4 0h6"/></svg><span>ภารกิจ</span></button>
+      <button class="tab" data-screen="battle"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>ด่านต่อสู้</span></button>
+      <button class="tab" data-screen="memory"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="10" height="12" rx="2"/><path d="M9 4h8a2 2 0 0 1 2 2v8"/></svg><span>จับคู่คำ</span></button>
+      <button class="tab" data-screen="sprint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9.5 12h.01M12 12h.01M14.5 12h.01M9.5 16h.01M12 16h.01M14.5 16h.01"/></svg><span>โจทย์คณิต</span></button>
+      <button class="tab" data-screen="guess"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg><span>ทายเลข</span></button>
+      <button class="tab" data-screen="simon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="4"/><circle cx="15" cy="15" r="4"/></svg><span>จำสี</span></button>
+      <button class="tab" data-screen="scramble"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12M13 4l3 3-3 3M20 17H8M11 20l-3-3 3-3"/></svg><span>เรียงคำ</span></button>
+      <button class="tab" data-screen="odd"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5 5.6.7-4.1 3.9 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4 8.7l5.6-.7z"/></svg><span>ไม่เข้าพวก</span></button>
+      <button class="tab" data-screen="board"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/></svg><span>ป้ายคะแนน</span></button>
+      <button class="tab" data-screen="how"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>วิธีเล่น</span></button>
+    </nav>
+
+    <section id="screen-quests" class="screen active">
+      <section class="card">
+        <h2>ภารกิจประจำวัน</h2>
+        <ul id="daily-list"></ul>
+        <p id="daily-summary" class="game-message">ทำครบทุกภารกิจวันนี้ รับโบนัสพิเศษ 30 XP</p>
+      </section>
+      <section class="card">
+        <h2>ภารกิจใหม่</h2>
+        <form id="add-form">
+          <input id="quest-input" type="text" placeholder="เช่น ทำโจทย์คณิต 5 ข้อ" autocomplete="off">
+          <button type="submit">เพิ่มภารกิจ</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>แผนที่การผจญภัย</h2>
+        <ul id="quest-list"></ul>
+        <p id="empty-text" class="empty hidden">ยังไม่มีภารกิจ เพิ่มภารกิจแรกของคุณได้เลย!</p>
+      </section>
+    </section>
+
+    <section id="screen-battle" class="screen">
+      <section class="card">
+        <h2>ด่านต่อสู้มอนสเตอร์</h2>
+        <div id="subject-row" class="subject-row"></div>
+        <p id="stage-text" class="stage-text">ด่าน 1</p>
+        <div id="battle-scene" class="battle-scene"></div>
+        <div class="battle-arena">
+          <div class="fighter">
+            <div id="monster-face" class="monster"></div>
+            <p id="monster-name" class="fighter-name">สไลม์คำถาม</p>
+            <div class="hp-bar"><div id="monster-hp-fill" class="hp-fill"></div></div>
+          </div>
+          <div class="fighter">
+            <div class="hero-face"></div>
+            <p class="fighter-name">นักผจญภัย (คุณ)</p>
+            <div class="hp-bar"><div id="player-hp-fill" class="hp-fill"></div></div>
+          </div>
+        </div>
+        <p id="battle-question" class="question-text">ตอบคำถามให้ถูกเพื่อโจมตีมอนสเตอร์</p>
+        <div id="battle-choices" class="choices"></div>
+        <p id="battle-message" class="game-message"></p>
+        <button id="battle-restart" class="gold-button">เริ่มด่าน</button>
+      </section>
+    </section>
+
+    <section id="screen-memory" class="screen">
+      <section class="card">
+        <h2>จับคู่คำศัพท์อังกฤษ</h2>
+        <p id="memory-status" class="game-message"></p>
+        <div id="memory-grid" class="memory-grid"></div>
+        <button id="memory-restart" class="gold-button hidden">เริ่มใหม่</button>
+      </section>
+    </section>
+
+    <section id="screen-sprint" class="screen">
+      <section class="card">
+        <h2>โจทย์คณิต 30 วินาที</h2>
+        <div class="sprint-stats">
+          <span>เวลา: <b id="sprint-time">30</b> วินาที</span>
+          <span>ตอบถูก: <b id="sprint-score">0</b> ข้อ</span>
+        </div>
+        <p id="sprint-question" class="question-text">ตอบโจทย์เร็วที่สุดใน 30 วินาที ข้อละ 2 XP</p>
+        <form id="sprint-form" class="sprint-form hidden">
+          <input id="sprint-answer" type="number" placeholder="คำตอบ" autocomplete="off">
+          <button type="submit">ส่งคำตอบ</button>
+        </form>
+        <p id="sprint-message" class="game-message"></p>
+        <button id="sprint-start" class="gold-button">เริ่มเกม</button>
+      </section>
+    </section>
+
+    <section id="screen-guess" class="screen">
+      <section class="card">
+        <h2>ทายตัวเลขลับ 1-100</h2>
+        <p id="guess-message" class="game-message">มีตัวเลขลับซ่อนอยู่ระหว่าง 1 ถึง 100 ทายให้ได้เลย!</p>
+        <form id="guess-form" class="sprint-form">
+          <input id="guess-input" type="number" placeholder="ตัวเลขที่ทาย" autocomplete="off">
+          <button type="submit">ทาย</button>
+        </form>
+        <p class="game-message">ทายไปแล้ว <b id="guess-count">0</b> ครั้ง — ยิ่งทายน้อย ยิ่งได้ XP เยอะ</p>
+        <button id="guess-restart" class="gold-button hidden">เล่นอีกครั้ง</button>
+      </section>
+    </section>
+
+    <section id="screen-simon" class="screen">
+      <section class="card">
+        <h2>เกมจำลำดับสี</h2>
+        <p id="simon-status" class="game-message">กดเริ่มเกม แล้วจำลำดับสีที่กระพริบให้ได้เลย</p>
+        <div class="simon-grid">
+          <button class="simon-btn red" data-color="0" aria-label="สีแดง"></button>
+          <button class="simon-btn green" data-color="1" aria-label="สีเขียว"></button>
+          <button class="simon-btn blue" data-color="2" aria-label="สีน้ำเงิน"></button>
+          <button class="simon-btn yellow" data-color="3" aria-label="สีเหลือง"></button>
+        </div>
+        <button id="simon-start" class="gold-button">เริ่มเกม</button>
+      </section>
+    </section>
+
+    <section id="screen-scramble" class="screen">
+      <section class="card">
+        <h2>เรียงคำศัพท์อังกฤษ</h2>
+        <p id="scramble-word" class="scramble-word">?????</p>
+        <p id="scramble-hint" class="game-message"></p>
+        <form id="scramble-form" class="sprint-form">
+          <input id="scramble-input" type="text" placeholder="พิมพ์คำที่ถูกต้อง" autocomplete="off">
+          <button type="submit">ตอบ</button>
+        </form>
+        <p id="scramble-message" class="game-message"></p>
+        <button id="scramble-skip" class="gold-button">ข้ามคำนี้</button>
+        <p class="game-message">เรียงถูกแล้ว <b id="scramble-count">0</b> คำ</p>
+      </section>
+    </section>
+
+    <section id="screen-odd" class="screen">
+      <section class="card">
+        <h2>ข้อใดไม่เข้าพวก</h2>
+        <p id="odd-message" class="game-message">เลือกสิ่งที่แตกต่างจากพวก</p>
+        <div id="odd-choices" class="choices"></div>
+        <p class="game-message">ผ่านไปแล้ว <b id="odd-count">0</b> ข้อ</p>
+      </section>
+    </section>
+
+    <section id="screen-board" class="screen">
+      <section class="card">
+        <h2>ป้ายแข่งสะสม XP กับเพื่อน</h2>
+        <form id="name-form" class="sprint-form">
+          <input id="name-input" type="text" placeholder="ใส่ชื่อของคุณ" maxlength="20" autocomplete="off">
+          <button type="submit">ลงชื่อแข่ง</button>
+        </form>
+        <ul id="board-list"></ul>
+        <p id="board-message" class="game-message">เพื่อนกำลังเก็บ XP อยู่เหมือนกัน รีบเล่นเกมแซงให้ทัน!</p>
+      </section>
+    </section>
+
+    <section id="screen-how" class="screen">
+      <section class="card">
+        <h2>วิธีเล่นแต่ละเกม</h2>
+        <ul class="how-list">
+          <li><b>ภารกิจ</b> — พิมพ์ภารกิจการเรียนของตัวเองแล้วกดเพิ่ม เมื่อทำเสร็จกดวงกลมสีทองจะได้ 10 XP ทำสำเร็จครบ 10 ครั้งได้เหรียญรางวัล + โบนัส 50 XP</li>
+          <li><b>ภารกิจประจำวัน</b> — สุ่มมา 4 ภารกิจใหม่ทุกวัน เล่นเกมให้ตรงเป้า เช่น ตอบควิซถูก 5 ข้อ ทำครบทุกอันได้โบนัส 30 XP</li>
+          <li><b>ด่านต่อสู้</b> — เลือกวิชาก่อนเริ่ม ตอบถูกมอนสเตอร์เสียพลัง 10 ตอบผิดเราเสีย 5 ชนะแล้วกดไปด่านต่อไปได้เรื่อยๆ ไม่มีที่สิ้นสุด</li>
+          <li><b>จับคู่คำศัพท์</b> — พลิกการ์ดครั้งละ 2 ใบ จับคู่คำอังกฤษกับคำแปลไทยให้ตรงกัน ครบ 6 คู่ได้ 20 XP</li>
+          <li><b>โจทย์คณิต</b> — ตอบโจทย์บวกลบคูณหารให้เร็วที่สุดใน 30 วินาที ถูกข้อละ 2 XP</li>
+          <li><b>ทายเลข</b> — มีตัวเลขลับระหว่าง 1-100 ทายจากคำใบ้ มากเกินไป/น้อยเกินไป ยิ่งทายน้อยครั้งได้ XP ยิ่งเยอะ (สูงสุด 40 XP)</li>
+          <li><b>จำสี</b> — ดูสีที่กระพริบแล้วกดตามลำดับเดิม ผ่าน 1 รอบได้ 5 XP ลำดับจะยาวขึ้นเรื่อยๆ</li>
+          <li><b>เรียงคำ</b> — ดูตัวอักษรที่สลับตำแหน่ง แล้วพิมพ์คำอังกฤษให้ถูกต้องตามคำแปล ถูกละ 5 XP ติดก็กดข้ามได้</li>
+          <li><b>ไม่เข้าพวก</b> — เลือกข้อที่แตกต่างจากพวกอื่น ถูกละ 5 XP</li>
+          <li><b>ป้ายคะแนน</b> — ใส่ชื่อตัวเองแล้วแข่งสะสม XP กับเพื่อน เพื่อนก็เก็บ XP ขึ้นเรื่อยๆ รีบแซงให้ทัน!</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>การเก็บคะแนน</h2>
+        <ul class="how-list">
+          <li><b>XP และคะแนนรวม</b> — เล่นเกมอะไรก็ได้ XP และรวมเข้าคะแนนรวมในการ์ดสถานะด้านบนสุด</li>
+          <li><b>เลเวลนักผจญภัย</b> — ทุก 50 XP เลเวลจะเพิ่มขึ้น 1 เลเวล</li>
+          <li><b>เหรียญรางวัล</b> — ทำภารกิจสำเร็จครบ 10 ครั้ง เหรียญจะเปลี่ยนเป็นสีทอง</li>
+          <li><b>หมายเหตุ</b> — ภารกิจเก็บไว้ที่ API แล้ว รีเฟรชหน้าเว็บแล้วภารกิจยังอยู่ แต่ XP เลเวลและคะแนนยังเริ่มนับใหม่</li>
+        </ul>
+      </section>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
